@@ -75,3 +75,27 @@ for i in range(len(mi_lista)):
 
 ---
 Las listas en Python son muy flexibles y tienen muchos métodos útiles. ¡Experimenta y compara con lo que ya sabes de JavaScript!
+ 
+## Método extend
+
+El método `extend` añade múltiples elementos de otra lista al final de la lista actual. Es diferente a `append`, que añade el objeto completo como un único elemento.
+
+En JavaScript usarías el spread operator o `concat`:
+```js
+let arr = [1, 2, 3];
+arr = arr.concat([4, 5, 6]);  // [1, 2, 3, 4, 5, 6]
+```
+
+En Python con `extend`:
+```python
+mi_lista = [1, 2, 3]
+mi_lista.extend([4, 5, 6])
+print(mi_lista)  # [1, 2, 3, 4, 5, 6]
+```
+
+**Diferencia entre `append` y `extend`:**
+```python
+mi_lista = [1, 2, 3]
+mi_lista.append([4, 5])      # [1, 2, 3, [4, 5]] - añade la lista completa
+mi_lista.extend([4, 5])      # [1, 2, 3, 4, 5] - desempaqueta y añade los elementos
+```

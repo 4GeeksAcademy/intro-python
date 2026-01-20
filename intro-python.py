@@ -1,4 +1,5 @@
-value =2
+
+value ='dasdsa' #valor para ejecutar el match
 
 match value:
     case 1:
@@ -7,4 +8,7 @@ match value:
         print("two")
     case _:
         print("something else")
-
+                       
+value =2
+value = '2'
+print(type(value))
