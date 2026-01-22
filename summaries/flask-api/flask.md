@@ -19,29 +19,6 @@ if __name__ == '__main__':
 	app.run(debug=True)
 ```
 
----
-
-### Endpoint para probar todos los códigos de error
-
-Puedes crear un solo endpoint que reciba el código de error como parámetro y devuelva el error correspondiente:
-
-```python
-@app.route('/probar_error/<int:codigo>')
-def probar_error(codigo):
-	mensajes = {
-		400: "Solicitud incorrecta (Bad Request)",
-		401: "No autorizado (Unauthorized)",
-		403: "Prohibido (Forbidden)",
-		404: "No encontrado (Not Found)",
-		500: "Error interno del servidor (Internal Server Error)",
-		418: "Soy una tetera (I'm a teapot)"
-	}
-	mensaje = mensajes.get(codigo, f"Error personalizado con código {codigo}")
-	abort(codigo, description=mensaje)
-```
-
-Así puedes probar cualquier código de error accediendo a `/probar_error/400`, `/probar_error/401`, etc.
-
 - `from flask import Flask`: Importa la clase Flask.
 - `app = Flask(__name__)`: Crea la aplicación.
 - `@app.route('/')`: Define la ruta principal ("/").
@@ -114,15 +91,25 @@ def dividir():
 		a = datos['a']
 		b = datos['b']
 		if b == 0:
-			raise ValueError("No se puede dividir por cero")
+			raise Exception("No se puede dividir por cero")
 		resultado = a / b
-	except (KeyError, TypeError):
-		abort(400, description="Parámetros inválidos")
-	except ValueError as e:
+	except Exception as e:
 		abort(400, description=str(e))
 	return jsonify({'resultado': resultado})
 ```
 
-- `raise ValueError("mensaje")`: Lanza un error que puedes capturar y manejar con `abort`.
+- `raise Exception("mensaje")`: Lanza un error que puedes capturar y manejar con `abort`.
+- 
+### 5. Multiples metodos para un endpoint 
 
+```python
+
+@app.route('/api/metodo', methods=['GET', 'POST'])
+def metodo():
+    if request.method == 'GET':
+        return jsonify({'mensaje': 'Método GET ejecutado'}), 200
+    elif request.method == 'POST':
+        datos = request.get_json()
+        return jsonify({'mensaje': 'Método POST ejecutado', 'datos': datos}), 201
+```
 ---
