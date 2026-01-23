@@ -11,11 +11,11 @@ app = Flask(__name__)
 usuarios = Usuarios()
 
 # # Inicializar con algunos usuarios de ejemplo
-# usuarios.add_member({"id": 1, "name": "Ana", "email": "ana@email.com"})
-# usuarios.add_member({"id": 2, "name": "Luis", "email": "luis@email.com"})
-# usuarios.add_member({"id": 3, "name": "Marta", "email": "marta@email.com"})
-# usuarios.add_member({"id": 4, "name": "Pedro", "email": "pedro@email.com"})
-# usuarios.add_member({"id": 5, "name": "Sofía", "email": "sofia@email.com"})
+usuarios.add_member({"id": 1, "name": "Ana", "email": "ana@email.com"})
+usuarios.add_member({"id": 2, "name": "Luis", "email": "luis@email.com"})
+usuarios.add_member({"id": 3, "name": "Marta", "email": "marta@email.com"})
+usuarios.add_member({"id": 4, "name": "Pedro", "email": "pedro@email.com"})
+usuarios.add_member({"id": 5, "name": "Sofía", "email": "sofia@email.com"})
 
 
 
@@ -29,12 +29,13 @@ def home():
 # Obtener todos los usuarios
 @app.route('/users', methods=['GET'])
 def get_users():
-    return jsonify(usuarios.miembros)
+    users = usuarios.get_all_members()
+    return jsonify(users)
 
 # Obtener un usuario por id
 @app.route('/users/<int:user_id>', methods=['GET'])
 def get_user(user_id):
-    user = next((u for u in usuarios.miembros if u['id'] == user_id), None)
+    user = usuarios.get_one_member(user_id)
     if user:
         return jsonify(user)
     abort(404, description='Usuario no encontrado')

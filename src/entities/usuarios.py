@@ -1,7 +1,14 @@
 class Usuarios:
     def __init__(self):
-        self.miembros = [{"id": 1, "name": "Ana", "email": "ana@email.com"},{"id": 2, "name": "Ana", "email": "ana@email.com"}]
+        self.miembros = []
 
+    def get_all_members(self):
+        return self.miembros
+    
+    def get_one_member(self, indice):
+        user = next((u for u in self.miembros if u['id'] == indice), None)
+        return user
+    
     def add_member(self, nombre):
         self.miembros.append(nombre)
         return f"Miembro '{nombre}' agregado."
