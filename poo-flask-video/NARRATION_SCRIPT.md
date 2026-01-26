@@ -22,9 +22,6 @@ paso a paso, y cómo aplicarla a tus proyectos reales.
 **Palabras:** ~35
 **Consejos:** Tono entusiasta, enfatizar "profesionales" y "paso a paso"
 
-
-
-
 ---
 
 ### Segmento 1.2: ¿Qué es una Clase? (0:15 - 0:45) - 30 segundos
