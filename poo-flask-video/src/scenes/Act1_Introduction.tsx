@@ -536,10 +536,10 @@ export const Act1_Introduction: React.FC = () => {
         </AbsoluteFill>
       </Sequence>
 
-      {/* Seccion 7: Abstraccion y ventajas (82-92s) */}
+      {/* Seccion 7: Abstraccion y ventajas - Primera parte (55% del tiempo) */}
       <Sequence
         from={act1.abstraccion.start}
-        durationInFrames={act1.abstraccion.duration}
+        durationInFrames={Math.floor(act1.abstraccion.duration * 0.55)}
       >
         <AbsoluteFill
           style={{
@@ -547,6 +547,12 @@ export const Act1_Introduction: React.FC = () => {
             flexDirection: 'row',
             padding: theme.spacing.xxl,
             gap: theme.spacing.xxl,
+            opacity: interpolate(
+              frame - act1.abstraccion.start,
+              [0, 15, Math.floor(act1.abstraccion.duration * 0.55) - 15, Math.floor(act1.abstraccion.duration * 0.55)],
+              [0, 1, 1, 0],
+              { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+            ),
           }}
         >
           {/* Abstraccion */}
@@ -600,61 +606,73 @@ export const Act1_Introduction: React.FC = () => {
         </AbsoluteFill>
       </Sequence>
 
-      {/* Seccion 8: Transicion a practica (92-100s) */}
+      {/* Seccion 8: Transicion a practica - Segunda parte (45% del tiempo) */}
       <Sequence
-        from={act1.transition.start}
-        durationInFrames={act1.transition.duration}
+        from={act1.abstraccion.start + Math.floor(act1.abstraccion.duration * 0.55)}
+        durationInFrames={Math.ceil(act1.abstraccion.duration * 0.45)}
       >
-        <AbsoluteFill
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center',
-            padding: theme.spacing.xxl,
-          }}
-        >
-          <AnimatedTitle
-            text="Ahora apliquemos todo esto"
-            fontSize={theme.fontSizes.xl}
-            color={theme.colors.secondary}
-          />
+        {(() => {
+          const transitionStart = act1.abstraccion.start + Math.floor(act1.abstraccion.duration * 0.55);
+          const localFrame = frame - transitionStart;
+          return (
+            <AbsoluteFill
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                alignItems: 'center',
+                padding: theme.spacing.xxl,
+                opacity: interpolate(
+                  localFrame,
+                  [0, 15],
+                  [0, 1],
+                  { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+                ),
+              }}
+            >
+              <AnimatedTitle
+                text="Ahora apliquemos todo esto"
+                fontSize={theme.fontSizes.xl}
+                color={theme.colors.secondary}
+              />
 
-          <div
-            style={{
-              marginTop: theme.spacing.xxl,
-              fontSize: theme.fontSizes.lg,
-              color: theme.colors.text,
-              textAlign: 'center',
-              opacity: interpolate(
-                frame - act1.transition.start,
-                [30, 60],
-                [0, 1],
-                { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
-              ),
-            }}
-          >
-            Clase <span style={{ color: theme.colors.primary }}>Usuarios</span>{' '}
-            para una API REST con Flask
-          </div>
+              <div
+                style={{
+                  marginTop: theme.spacing.xxl,
+                  fontSize: theme.fontSizes.lg,
+                  color: theme.colors.text,
+                  textAlign: 'center',
+                  opacity: interpolate(
+                    localFrame,
+                    [30, 60],
+                    [0, 1],
+                    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+                  ),
+                }}
+              >
+                Clase <span style={{ color: theme.colors.primary }}>Usuarios</span>{' '}
+                para una API REST con Flask
+              </div>
 
-          <div
-            style={{
-              marginTop: theme.spacing.xl,
-              fontFamily: theme.fonts.code,
-              fontSize: theme.fontSizes.md,
-              color: theme.colors.textDark,
-              opacity: interpolate(
-                frame - act1.transition.start,
-                [60, 90],
-                [0, 1],
-                { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
-              ),
-            }}
-          >
-            src/entities/usuarios.py
-          </div>
-        </AbsoluteFill>
+              <div
+                style={{
+                  marginTop: theme.spacing.xl,
+                  fontFamily: theme.fonts.code,
+                  fontSize: theme.fontSizes.md,
+                  color: theme.colors.textDark,
+                  opacity: interpolate(
+                    localFrame,
+                    [60, 90],
+                    [0, 1],
+                    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+                  ),
+                }}
+              >
+                src/entities/usuarios.py
+              </div>
+            </AbsoluteFill>
+          );
+        })()}
       </Sequence>
     </AbsoluteFill>
   );
