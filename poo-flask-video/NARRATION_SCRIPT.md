@@ -5,9 +5,13 @@
 **Tono:** Educativo, claro, entusiasta pero profesional
 **Velocidad:** 140-160 palabras por minuto (ritmo cómodo)
 
+
+
 ---
 
 ## ACTO 1: INTRODUCCIÓN POO (0:00 - 2:00)
+
+
 
 ### Segmento 1.1: Hook (0:00 - 0:15) - 15 segundos
 ```
