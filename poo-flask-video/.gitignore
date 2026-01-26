@@ -6,6 +6,7 @@ yarn.lock
 # Output
 out/
 dist/
+public/
 
 # Remotion
 .remotion/

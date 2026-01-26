@@ -5,22 +5,31 @@
   "scripts": {
     "dev": "remotion preview src/index.ts",
     "build": "remotion render src/index.ts Video out/video.mp4",
-    "upgrade": "remotion upgrade"
+    "upgrade": "remotion upgrade",
+    "generate-audio": "npx tsx scripts/generate-audio.ts",
+    "list-voices": "npx tsx scripts/list-voices.ts"
   },
   "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.32.0",
     "@remotion/cli": "^4.0.87",
+    "@remotion/media": "^4.0.87",
     "@remotion/player": "^4.0.87",
-    "remotion": "^4.0.87",
+    "clsx": "^2.1.0",
+    "dotenv": "^16.3.1",
+    "framer-motion": "^10.18.0",
+    "prism-react-renderer": "^2.3.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "prism-react-renderer": "^2.3.1",
-    "framer-motion": "^10.18.0",
-    "clsx": "^2.1.0"
+    "remotion": "^4.0.87"
   },
   "devDependencies": {
+    "@types/node": "^20.10.0",
     "@types/react": "^18.2.45",
     "@types/react-dom": "^18.2.18",
-    "typescript": "^5.3.3",
-    "prettier": "^3.1.1"
+    "music-metadata": "^11.11.0",
+    "prettier": "^3.1.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.3.3"
   }
 }
