@@ -1,104 +1,166 @@
-// Configuración de timings del video (30 fps)
+// Configuracion de timings del video (30 fps)
 // 1 segundo = 30 frames
-// 5 minutos = 300 segundos = 9000 frames
+// Duraciones basadas en los audios generados + 0.5s de pausa
+// Video total: ~11 minutos (655 segundos)
+
+const FPS = 30;
 
 export const TIMINGS = {
-  // Acto 1: Introducción (0-120s = 0-3600 frames)
+  // Acto 1: Fundamentos completos de POO (0-336s)
   act1: {
     start: 0,
-    end: 3600,
+    end: 10077,
 
-    hook: {
+    // Intro (0-25.53s)
+    intro: {
       start: 0,
-      duration: 450,                // 15s
+      duration: 766,
     },
 
-    classConcept: {
-      start: 450,
-      duration: 900,                // 30s
+    // Clases y Objetos - Ejemplo Perro (25.53-60.06s)
+    clasesObjetos: {
+      start: 766,
+      duration: 1037,
     },
 
-    pillars: {
-      encapsulation: {
-        start: 1350,
-        duration: 600,              // 20s
-      },
-      inheritance: {
-        start: 1950,
-        duration: 600,              // 20s
-      },
-      polymorphism: {
-        start: 2550,
-        duration: 600,              // 20s
-      },
-      abstraction: {
-        start: 3150,
-        duration: 450,              // 15s
-      },
+    // Constructor __init__ detallado (60.06-103.51s)
+    initDetallado: {
+      start: 1803,
+      duration: 1304,
+    },
+
+    // Métodos mágicos __dict__, __str__, __repr__ (103.51-157.92s)
+    metodosMagicos: {
+      start: 3107,
+      duration: 1633,
+    },
+
+    // Herencia básica - Animal -> Perro (157.92-195.94s)
+    herenciaBasica: {
+      start: 4740,
+      duration: 1141,
+    },
+
+    // Herencia con super() - Vehiculo -> Coche (195.94-235.75s)
+    herenciaSuper: {
+      start: 5881,
+      duration: 1195,
+    },
+
+    // Encapsulación - CuentaBancaria (235.75-273.76s)
+    encapsulacion: {
+      start: 7076,
+      duration: 1141,
+    },
+
+    // Polimorfismo - Gato y Perro (273.76-316.06s)
+    polimorfismo: {
+      start: 8217,
+      duration: 1269,
+    },
+
+    // Abstracción y ventajas (316.06-335.73s)
+    abstraccion: {
+      start: 9486,
+      duration: 591,
+    },
+
+    // Transición (mismo que abstracción)
+    transition: {
+      start: 9486,
+      duration: 591,
     },
   },
 
-  // Acto 2: Práctica (120-285s = 3600-8550 frames)
+  // Acto 2: Clase Usuarios y CRUD (336-500s)
   act2: {
-    start: 3600,
-    end: 8550,
+    start: 10077,
+    end: 15012,
 
-    projectOverview: {
-      start: 3600,
-      duration: 600,                // 20s
+    // Presentación clase Usuarios (335.73-362.04s)
+    classIntro: {
+      start: 10077,
+      duration: 790,
     },
 
-    usuariosClass: {
-      start: 4200,
-      duration: 1200,               // 40s
+    // Método __init__ de Usuarios (362.04-389.94s)
+    initMethod: {
+      start: 10867,
+      duration: 838,
     },
 
-    flaskIntegration: {
-      setup: {
-        start: 5400,
-        duration: 450,              // 15s
-      },
-      getEndpoints: {
-        start: 5850,
-        duration: 600,              // 20s
-      },
-      postEndpoint: {
-        start: 6450,
-        duration: 600,              // 20s
-      },
-      putDelete: {
-        start: 7050,
-        duration: 600,              // 20s
-      },
+    // Método get_all_members (389.94-412.91s)
+    getAllMethod: {
+      start: 11705,
+      duration: 689,
     },
 
-    liveDemo: {
-      start: 7650,
-      duration: 900,                // 30s
+    // Método get_one_member (412.91-439.87s)
+    getOneMethod: {
+      start: 12394,
+      duration: 809,
+    },
+
+    // Método add_member (439.87-464.93s)
+    addMethod: {
+      start: 13203,
+      duration: 752,
+    },
+
+    // Métodos edit y delete (464.93-497.19s)
+    editDeleteMethods: {
+      start: 13955,
+      duration: 968,
+    },
+
+    // Transición a Flask (497.19-500.15s)
+    flaskDemo: {
+      start: 14923,
+      duration: 89,
     },
   },
 
-  // Acto 3: Conclusión (285-300s = 8550-9000 frames)
+  // Acto 3: Endpoints Flask y Conclusión (500-655s)
   act3: {
-    start: 8550,
-    end: 9000,
+    start: 15012,
+    end: 19671,
 
-    recap: {
-      start: 8550,
-      duration: 300,                // 10s
+    // Demo Flask - Setup inicial (500.15-525.02s)
+    flaskDemo: {
+      start: 15012,
+      duration: 747,
     },
 
-    cta: {
-      start: 8850,
-      duration: 150,                // 5s
+    // GET endpoints (525.02-560.58s)
+    getEndpoints: {
+      start: 15759,
+      duration: 1067,
+    },
+
+    // POST endpoint (560.58-594.77s)
+    postEndpoint: {
+      start: 16826,
+      duration: 1026,
+    },
+
+    // PUT y DELETE (594.77-626.20s)
+    putDeleteEndpoints: {
+      start: 17852,
+      duration: 943,
+    },
+
+    // Conclusión (626.20-655.38s)
+    conclusion: {
+      start: 18795,
+      duration: 876,
     },
   },
 };
 
 // Configuración de video
 export const VIDEO_CONFIG = {
-  fps: 30,
+  fps: FPS,
   width: 1920,
   height: 1080,
-  durationInFrames: 9000,           // 5 minutos
+  durationInFrames: 19671, // ~11 minutos (655 segundos)
 };
